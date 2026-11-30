@@ -3,7 +3,9 @@
 These are not part of the Experiment A feature set. They exist to measure how much of
 the fine-tuned encoder's signal a handful of hand-made sequence features can reproduce,
 in particular the pass-through pattern (money arrives, then leaves in the same amount
-bucket within a few events).
+bucket within a few events). The exact-time variant (received the target's amount bucket
+within 24 hours) is built from event timestamps by ``build_rapid_money`` and used by
+``diagnose_rapid_money.py``.
 
 All functions take the window matrix ``W`` (n, 32, 6) and mask ``M`` (n, 32) produced by
 the same indexing rule as Portion 2's ``build_batch``: the target is always at position
@@ -84,6 +86,33 @@ def window_features(W: np.ndarray, M: np.ndarray, recent: int = 5) -> dict[str, 
     }
 
 
+RAPID_FEATURE_NAMES = [
+    "rapid_money_24h",
+    "minutes_since_matching_received_24h",
+]
+
+
+def rapid_money_window_features(W: np.ndarray, M: np.ndarray, T: np.ndarray, hours: int = 24) -> dict[str, np.ndarray]:
+    """Exact-time version of pass-through: did the account receive the target's amount bucket
+    in the `hours` before the target? T holds event timestamps in minutes, aligned to W.
+
+    The second feature is the minutes since the most recent such received event (-1 if none),
+    so the model can separate an arrival minutes ago from one 23 hours ago.
+    """
+    target_amount = W[:, -1, 4]
+    target_time = T[:, -1]
+    received = M & (W[:, :, 3] == 4)
+    same_bucket = received & (W[:, :, 4] == target_amount[:, None])
+    window = hours * 60
+    within = same_bucket & (T <= target_time[:, None]) & (T >= target_time[:, None] - window)
+    minutes = np.where(within, target_time[:, None] - T, np.inf)
+    best = minutes.min(axis=1)
+    return {
+        "rapid_money_24h": within.any(axis=1).astype(np.float32),
+        "minutes_since_matching_received_24h": np.where(np.isfinite(best), best, -1.0).astype(np.float32),
+    }
+
+
 def windows_for(tokens: np.ndarray, starts: np.ndarray, targets: np.ndarray, max_len: int = MAX_LEN):
     """Build the padded window matrix and mask for these target event indices."""
     positions = targets[:, None] - np.arange(max_len - 1, -1, -1)
@@ -106,5 +135,28 @@ def build_features(
         W, M = windows_for(tokens, starts[begin:stop], targets[begin:stop], max_len)
         batch = window_features(W, M, recent=recent)
         for name in FEATURE_NAMES:
+            parts[name].append(batch[name])
+    return {name: np.concatenate(chunks) for name, chunks in parts.items()}
+
+
+def build_rapid_money(
+    tokens: np.ndarray,
+    timestamps: np.ndarray,
+    starts: np.ndarray,
+    targets: np.ndarray,
+    max_len: int = MAX_LEN,
+    hours: int = 24,
+    chunk_rows: int = 500_000,
+) -> dict[str, np.ndarray]:
+    """Exact-time rapid-money features for every row; timestamps are indexed by event_index."""
+    timestamps = np.asarray(timestamps)
+    parts: dict[str, list[np.ndarray]] = {name: [] for name in RAPID_FEATURE_NAMES}
+    for begin in range(0, len(targets), chunk_rows):
+        stop = min(begin + chunk_rows, len(targets))
+        W, M = windows_for(tokens, starts[begin:stop], targets[begin:stop], max_len)
+        positions = targets[begin:stop, None] - np.arange(max_len - 1, -1, -1)
+        T = timestamps[np.where(M, positions, 0)]
+        batch = rapid_money_window_features(W, M, T, hours=hours)
+        for name in RAPID_FEATURE_NAMES:
             parts[name].append(batch[name])
     return {name: np.concatenate(chunks) for name, chunks in parts.items()}
