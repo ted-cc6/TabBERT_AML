@@ -16,8 +16,10 @@ to the table, never as a target to beat.
 | PNA | 56.77 ± 2.41 | Altman et al., NeurIPS 2023, Table 2 |
 | GFP + LightGBM | 62.86 ± 0.25 | Altman et al., NeurIPS 2023, Table 2 |
 | GFP + XGBoost | 63.23 ± 0.17 | Altman et al., NeurIPS 2023, Table 2 |
-| Multi-GIN | 64.79 ± 1.22 | Egressy et al., AAAI 2024 (as tabulated in MEGA-GNN, Table 2) |
-| Multi-PNA | **68.16 ± 2.65** | Egressy et al., AAAI 2024 (as tabulated in MEGA-GNN, Table 2) |
+| Multi-GIN | 64.79 ± 1.22 | Egressy et al., AAAI 2024, Table 2 |
+| Multi-PNA | **68.16 ± 2.65** | Egressy et al., AAAI 2024, Table 2 |
+
+MEGA-GNN's Table 2 lists the same Multi-GIN and Multi-PNA values.
 
 The plan's "aggregator lists about 68" is the Multi-PNA number. It is real, but it belongs
 to the **Multi-GNN paper** (Egressy et al.), not to the AML dataset paper, whose best listed
@@ -42,14 +44,15 @@ HI-Small result is 63.23% (GFP + XGBoost).
    transaction network: communities, subgraph patterns, multi-hop flows. Our LightGBM sees
    21 per-account aggregate features and no other accounts. This is the main reason the
    plan expects a lower score from a sequence model (TRADEOFFS, Theme 5).
-2. **Split protocol.** The published numbers come from the dataset's own train/valid/test
-   split (the MEGA-GNN paper reports a 64/19/17 split). Portion 1 uses a strict **time**
-   split (Sep 1–6 / 7–8 / 9–10) with a separate tail. A time split is harder: laundering
-   schemes change over the period and the test days are later than training. Some of the
-   gap is protocol, not model quality.
-3. **Metric.** Published tables quote F1 at an unspecified threshold; we choose the
-   threshold on validation and report PR AUC alongside F1. F1 at a fixed operating point
-   is not the same statistic as PR AUC.
+2. **Split protocol.** Both the AML dataset paper and Multi-GNN use a 60-20-20 temporal
+   split, cutting sorted timestamps at `t1` and `t2`. Portion 1 uses a different time
+   split (Sep 1–6 / 7–8 / 9–10) with a separate tail, so the test days differ. Multi-GNN
+   also builds the test graph from all transactions, including those after the
+   transaction being classified, so its models can use later edges that ours never see.
+   Some of the gap is protocol, not model quality.
+3. **Metric.** The AML dataset paper reports F1 at a fixed 0.5 threshold, stated in its
+   precision-recall figure captions. We choose the threshold on validation and report PR
+   AUC alongside F1. F1 at a fixed operating point is not the same statistic as PR AUC.
 4. **Class ratio.** HI-Small has about 0.1% laundering; small differences in the split's
    positive rate move F1 noticeably.
 5. **Prediction unit.** The papers classify edges (transactions). We also predict
