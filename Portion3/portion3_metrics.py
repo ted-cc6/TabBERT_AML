@@ -211,7 +211,12 @@ def run_exists(results_csv: Path, run_id: str) -> bool:
 
 
 def summary_frame(frame):
-    """Mean and spread of test AP by method and label fraction."""
+    """Mean and spread of test AP by experiment, method and label fraction.
+
+    Experiment A holds the main checkpoints; Experiment C holds the ablation checkpoints
+    (``pretrain_run`` starts with ``abl_``). Pooling them would contaminate the 5% label
+    cell, where both Experiments A and C have runs.
+    """
     import pandas as pd
 
     if frame.empty:
@@ -219,9 +224,11 @@ def summary_frame(frame):
     working = frame.copy()
     working["label_fraction"] = pd.to_numeric(working["label_fraction"], errors="coerce")
     working["test_ap"] = pd.to_numeric(working["test_ap"], errors="coerce")
+    pretrain = working["pretrain_run"].fillna("").astype(str)
+    working["experiment"] = np.where(pretrain.str.startswith("abl_"), "C", "A")
     grouped = (
-        working.groupby(["method", "label_fraction"], dropna=False)["test_ap"]
+        working.groupby(["experiment", "method", "label_fraction"], dropna=False)["test_ap"]
         .agg(["count", "mean", "std", "min", "max"])
         .reset_index()
     )
-    return grouped.sort_values(["method", "label_fraction"]).reset_index(drop=True)
+    return grouped.sort_values(["experiment", "method", "label_fraction"]).reset_index(drop=True)

@@ -63,6 +63,22 @@ def test_evaluate_scores_uses_validation_threshold():
     assert detail["CYCLE"]["recall"] == 0.0
 
 
+def test_summary_frame_separates_ablations():
+    import pandas as pd
+
+    frame = pd.DataFrame([
+        {"method": "finetune", "label_fraction": 0.05, "test_ap": 0.40, "pretrain_run": "main_seed42"},
+        {"method": "finetune", "label_fraction": 0.05, "test_ap": 0.44, "pretrain_run": "main_seed43"},
+        {"method": "finetune", "label_fraction": 0.05, "test_ap": 0.47, "pretrain_run": "abl_no_dt_seed42"},
+        {"method": "finetune", "label_fraction": 0.05, "test_ap": 0.45, "pretrain_run": "abl_whole_mask_seed42"},
+    ])
+    summary = metrics.summary_frame(frame)
+    main = summary[summary.experiment == "A"].iloc[0]
+    ablation = summary[summary.experiment == "C"].iloc[0]
+    assert main["count"] == 2 and main["mean"] == pytest.approx(0.42)
+    assert ablation["count"] == 2 and ablation["mean"] == pytest.approx(0.46)
+
+
 def test_result_columns_match_writer(tmp_path):
     path = tmp_path / "runs.csv"
     metrics.append_result(path, {"run_id": "a", "portion": 3, "method": "rules"})
