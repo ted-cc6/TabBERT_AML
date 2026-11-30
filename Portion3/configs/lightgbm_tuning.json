@@ -1,0 +1,30 @@
+[
+  {
+    "num_leaves": 31,
+    "embedding_columns": 256,
+    "valid_ap": 0.020829805363116988,
+    "best_iteration": 1,
+    "seconds": 83.8
+  },
+  {
+    "num_leaves": 31,
+    "embedding_columns": 512,
+    "valid_ap": 0.01970561044689212,
+    "best_iteration": 1,
+    "seconds": 82.8
+  },
+  {
+    "num_leaves": 63,
+    "embedding_columns": 256,
+    "valid_ap": 0.021446954571765098,
+    "best_iteration": 1,
+    "seconds": 10.9
+  },
+  {
+    "num_leaves": 63,
+    "embedding_columns": 512,
+    "valid_ap": 0.02137191655075759,
+    "best_iteration": 1,
+    "seconds": 14.1
+  }
+]
