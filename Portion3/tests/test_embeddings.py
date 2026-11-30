@@ -51,6 +51,19 @@ def test_embedding_paths_prefer_sliced_copy(tmp_path):
     assert emb == sliced and ids == sliced_ids
 
 
+def test_embedding_paths_respects_requested_width(tmp_path):
+    full = tmp_path / "embeddings_main_seed42.npy"
+    full_ids = tmp_path / "embeddings_main_seed42_ids.npy"
+    sliced = tmp_path / "embeddings_main_seed42_256.npy"
+    sliced_ids = tmp_path / "embeddings_main_seed42_256_ids.npy"
+    np.save(full, np.zeros((2, 512), dtype=np.float16))
+    np.save(full_ids, np.arange(2))
+    np.save(sliced, np.zeros((2, 256), dtype=np.float16))
+    np.save(sliced_ids, np.arange(2))
+    assert pb.embedding_paths(tmp_path, "main_seed42", columns=512) == (full, full_ids)
+    assert pb.embedding_paths(tmp_path, "main_seed42", columns=256) == (sliced, sliced_ids)
+
+
 def test_embedding_paths_accept_drive_layout(tmp_path):
     folder = tmp_path / "main_seed42"
     folder.mkdir()

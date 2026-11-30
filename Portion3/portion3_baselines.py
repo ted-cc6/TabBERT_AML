@@ -199,15 +199,19 @@ def load_label_subset(processed_dir: Path, fraction: float, seed: int) -> pd.Dat
 # --------------------------------------------------------------------- embeddings
 
 
-def embedding_paths(directory: Path, run_name: str) -> tuple[Path, Path]:
-    """Prefer the 256-column slice produced by prepare_embeddings, else the full export.
+def embedding_paths(directory: Path, run_name: str, columns: int | None = None) -> tuple[Path, Path]:
+    """Return the embedding file that can serve `columns` columns.
 
-    Accepts both the Drive layout (``<dir>/<run>/embeddings_<run>.npy``) and a flat
-    directory (``<dir>/embeddings_<run>.npy``).
+    Prefers the 256-column slice produced by prepare_embeddings unless more columns
+    are requested, in which case the full export wins. With columns=None the sliced
+    copy is preferred, which is the cheaper default. Accepts both the Drive layout
+    (``<dir>/<run>/embeddings_<run>.npy``) and a flat directory
+    (``<dir>/embeddings_<run>.npy``).
     """
     directory = Path(directory)
     candidates = [directory / run_name, directory]
-    for suffix in ("_256", ""):
+    suffixes = ("", "_256") if columns is not None and columns > 256 else ("_256", "")
+    for suffix in suffixes:
         for folder in candidates:
             emb = folder / f"embeddings_{run_name}{suffix}.npy"
             ids = folder / f"embeddings_{run_name}{suffix}_ids.npy"
@@ -215,7 +219,7 @@ def embedding_paths(directory: Path, run_name: str) -> tuple[Path, Path]:
                 return emb, ids
     raise FileNotFoundError(
         f"no embeddings for {run_name} in {directory}; expected "
-        f"embeddings_{run_name}_256.npy (preferred) or embeddings_{run_name}.npy, "
+        f"embeddings_{run_name}_256.npy or embeddings_{run_name}.npy, "
         f"either flat or inside a {run_name}/ subfolder"
     )
 
@@ -440,8 +444,8 @@ def execute_tabular_run(
         if run.method == "lgbm_embeddings":
             if embeddings_dir is None:
                 raise ValueError(f"{run.run_id} needs --embeddings-dir")
-            emb_path, ids_path = embedding_paths(embeddings_dir, run.pretrain_run)
             width = int(config["embedding_columns"])
+            emb_path, ids_path = embedding_paths(embeddings_dir, run.pretrain_run, columns=width)
             embeddings = EmbeddingStore(emb_path, ids_path, columns=width)
 
         X_train = _matrix(data, embeddings, positions)
@@ -536,7 +540,7 @@ def tune(args) -> None:
         trial["embedding_columns"] = width
         subset = load_label_subset(args.processed_dir, 0.05, 42)
         positions = pd.Index(data.ids).get_indexer(subset.transaction_id.to_numpy())
-        emb_path, ids_path = embedding_paths(args.embeddings_dir, "main_seed42")
+        emb_path, ids_path = embedding_paths(args.embeddings_dir, "main_seed42", columns=width)
         store = EmbeddingStore(emb_path, ids_path, columns=width)
         X_train = _matrix(data, store, positions)
         X_valid = _matrix(data, store, data.valid_positions)
