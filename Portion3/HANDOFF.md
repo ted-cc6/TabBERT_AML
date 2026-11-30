@@ -1,12 +1,12 @@
 # Portion 3 hand-off: baselines and supervised experiments
 
-**Status (2026-11-27): code complete and tested; no Portion 3 runs executed yet.** This
-machine has the repo and the Portion 1 data but neither the embeddings nor GPU access.
-The next agent runs everything on the powerful PC (RTX 5080, 16 GB) or a Colab T4, using
-this document. Portion 2's reference fine-tuning run already exists on the shared Drive
-folder.
+**Status (2026-11-29): complete.** All 60 new runs plus the Portion 2 reference run are in
+`results/runs.csv` (61 rows). Every score file has 1,828,316 rows, the 36 tests pass, and
+the reference check reproduces the reported 0.428 validation AP. The runs were executed on
+the RTX 5080 machine. The pass-through, account-history and 24-hour rapid-money diagnostics
+are recorded below.
 
-Read this whole file once before running anything. The run matrix is in
+Read this whole file once before rerunning anything. The run matrix is in
 [`RUN_PLAN.md`](RUN_PLAN.md), the code is in this folder, and the measurement rules are in
 [`../results/README.md`](../results/README.md).
 
@@ -55,20 +55,21 @@ the full 2.5 GPU hours if anything looks inconsistent.
 
 | Work | Owner | Status |
 | --- | --- | --- |
-| Rules, Isolation Forest, LightGBM on features | Portion 3 | Code ready, not run |
-| LightGBM + frozen embeddings (main and ablations) | Portion 3 | Code ready, not run |
-| Fine-tuning grid, 20 remaining runs | Portion 3 | Runner ready, not run |
-| Scoring every run into `results/runs.csv` | Portion 3 | Code ready |
+| Rules, Isolation Forest, LightGBM on features | Portion 3 | Done: 19 runs |
+| LightGBM + frozen embeddings (main and ablations) | Portion 3 | Done: 21 runs |
+| Fine-tuning grid | Portion 3 | Done: 20 runs plus the reference |
+| Scoring every run into `results/runs.csv` | Portion 3 | Done: 61 rows, no duplicates |
 | Published reference numbers | Portion 3 | Done: [`REFERENCE_NUMBERS.md`](REFERENCE_NUMBERS.md), verified against the papers |
 | Account-history diagnostic (not a run) | Portion 3 | Done: `diagnose_account_history.py`, numbers in section 14 |
 | Pass-through diagnostic (not a run) | Portion 3 | Done: `diagnose_pass_through.py`, numbers in section 12 |
 | Sequence-feature LightGBM fairness baseline | Portion 3 | Done: `diagnose_sequence_baseline.py`, 0.0411 (100%) / 0.0151 (5%) valid AP |
+| 24-hour rapid-money diagnostic (not a run) | Portion 3 | Done: `diagnose_rapid_money.py`, numbers in section 12a |
 | Portion 2 checkpoints + embeddings + reference run | Portion 2 | Done |
 | Reconstruction scores for seeds 43/44, Experiment B analysis | Portion 4 | Not started |
 
-Portion 3 produces **60 new runs** (40 tabular + 20 fine-tune) and logs **61 rows** once
-the reference run is scored: `results/runs.csv` should end with one row per run in
-`RUN_PLAN.md`, including `ft_main_seed42_5pct_seed42`.
+Portion 3 produced **60 new runs** (40 tabular + 20 fine-tune) and logged **61 rows**
+once the reference run was scored: one row per run in `RUN_PLAN.md`, including
+`ft_main_seed42_5pct_seed42`.
 
 ---
 
@@ -126,7 +127,7 @@ notebook; do not run the grid on CPU.
 python -m pytest Portion3/tests -q
 ```
 
-Expected: **25 passed**. The tests use a synthetic fixture, not the real data.
+Expected: **36 passed**. The tests use a synthetic fixture, not the real data.
 
 ```bash
 python -m Portion3.portion3_baselines plan
@@ -205,11 +206,13 @@ joins by `transaction_id`, never by position.
 Optional but recommended, validation only (5% labels, seed 42; four trainings):
 
 ```bash
-python -m Portion3.portion3_baselines tune --embeddings-dir Portion3/outputs/embeddings_256
+python -m Portion3.portion3_baselines tune --embeddings-dir Portion3/outputs/portion2_runs
 ```
 
-It prints validation PR AUC for `num_leaves` 31 vs 63 and 256 vs 512 embedding columns,
-writes `Portion3/configs/lightgbm_tuning.json`, and recommends a pair. If you accept the
+Point `tune` at the directory holding `<run>/embeddings_<run>.npy`, not the 256-column
+slices, because the 512-column trials need the full files. It prints validation PR AUC
+for `num_leaves` 31 vs 63 and 256 vs 512 embedding columns, writes
+`Portion3/configs/lightgbm_tuning.json`, and recommends a pair. If you accept the
 recommendation, edit `Portion3/configs/lightgbm.json` (`num_leaves`,
 `embedding_columns`) and commit it. Then:
 
@@ -276,8 +279,9 @@ python -m Portion3.portion3_baselines summary
 python -c "import pandas as pd; f=pd.read_csv('results/runs.csv'); print(len(f), f.run_id.duplicated().sum())"
 ```
 
-Expected: **61 rows, 0 duplicated run ids**. `summary` prints mean/std/min/max of test PR
-AUC by method and fraction; that is the table Portion 4 needs for the report.
+Verified: **61 rows, 0 duplicated run ids**. `summary` prints mean/std/min/max of test PR
+AUC by experiment, method and fraction; the Experiment A table is the one Portion 4 needs
+for the report, and the Experiment C rows are the ablations.
 
 Commit and push:
 
@@ -367,9 +371,9 @@ representation by construction, which is the comparison RQ1 asks for. Keep the
 synthetic-data caveat, since the pass-through signature may be more regular than real
 laundering.
 
-**Checks that remain for the next machine.** Run `reference-check` on the Drive file to
-write the marker there, confirm the row count, and watch seed 43 at 5% when the grid runs.
-If it lands far from 0.43, compare its log and command with seed 42.
+**Checks completed (2026-11-29).** `reference-check` passed on the downloaded score file
+and wrote `Portion3/outputs/reference_check.json`. Seed 43 at 5% landed at 0.414 validation
+AP, close to seed 42's 0.428.
 
 **Reproduce the two diagnostics.** Both are scripts and neither touches the results log:
 
@@ -391,6 +395,74 @@ takes about a minute.
   log disagrees, the fraction was loaded wrongly.
 
 ---
+
+## 12a. Results (2026-11-29)
+
+Test PR AUC, mean over three seeds, main checkpoints (Experiment A). The test positive
+rate is 0.111%. Rules and Isolation Forest are label-free, so they have one row each and
+no label fraction.
+
+| Method | 1% | 2% | 5% | 20% | 100% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rules | | | | | 0.0018 |
+| Isolation Forest | | | | | 0.0017 |
+| LightGBM, 21 features | 0.0081 | 0.0075 | 0.0065 | 0.0092 | 0.0088 |
+| LightGBM + embeddings | 0.0121 | 0.0172 | 0.0163 | 0.0148 | 0.0182 |
+| Fine-tuned encoder | 0.2931 | 0.4221 | 0.4157 | 0.4851 | 0.5388 |
+
+Experiment C at 5% labels (mean over three downstream seeds):
+
+| Checkpoint | Fine-tune test AP | Fine-tune test F1 | LightGBM+embeddings test AP |
+| --- | ---: | ---: | ---: |
+| Main (seeds 42, 43, 44) | 0.4157 | 0.499 | 0.0163 |
+| `abl_whole_mask_seed42` | 0.4308 | 0.529 | 0.0146 |
+| `abl_no_dt_seed42` | 0.3647 | 0.440 | 0.0203 |
+
+- The fine-tuned encoder leads at every fraction. At 1% labels it reaches 0.293 test AP,
+  against 0.012 for LightGBM plus embeddings and 0.008 for features.
+- Frozen embeddings roughly double the feature-only baseline at 1% and 2% (0.012 against
+  0.008, 0.017 against 0.007), but their absolute level stays below 0.02 at every
+  fraction, against 0.539 for fine-tuning at 100%.
+- Fine-tuning rises from 0.416 at 5% to 0.539 at 100%. The 1% cell is unstable (0.194 to
+  0.389) with 26 positives; 2% is the steadier low-label cell, which is why it is included.
+- Whole-transaction masking is slightly better than field-level for fine-tuning (0.431
+  against 0.416, within seed noise), so H3's masking half is not supported. Dropping Δt
+  hurts fine-tuning (0.365 against 0.416) but not the embedding LightGBM (0.020 against
+  0.016); the Δt half of H3 holds for the encoder only.
+- Rules and Isolation Forest sit near random (0.0018 and 0.0017).
+- Most tabular runs peak after 1 to 3 boosting rounds. The feature set, not the boosting
+  budget, is the limit.
+
+### 24-hour rapid-money diagnostic
+
+`diagnose_rapid_money.py` tests the exact-time version of pass-through: the account
+received the target's amount bucket in the 24 hours before the target. The flag is
+enriched: 46.2% of valid positives and 45.3% of test positives carry it, against 9.9%
+and 9.7% of negatives. On its own the flag has PR AUC 0.0029, about 2.7 times the base
+rate, because it also fires on 10% of normal rows.
+
+Adding it to the 21 engineered plus 14 sequence features does not give a consistent
+test gain:
+
+| Labels | num_leaves | Sequence only (valid / test AP) | Plus 24h flag (valid / test AP) |
+| --- | ---: | --- | --- |
+| 5% | 31 | 0.0151 / 0.0047 | 0.0209 / 0.0055 |
+| 5% | 63 | 0.0169 / 0.0045 | 0.0261 / 0.0057 |
+| 100% | 31 | 0.0172 / 0.0074 | 0.0168 / 0.0136 |
+| 100% | 63 | 0.0235 / 0.0161 | 0.0204 / 0.0149 |
+
+The 5% validation gain (+0.0058 at 31 leaves, +0.0092 at 63) is not confirmed on test
+(+0.0008 and +0.0012). At 100% the validation and test deltas disagree (31 leaves:
+-0.0004 valid, +0.0061 test; 63 leaves: -0.0031, -0.0012). The exact-time flag likely
+carries much of the same information as `pass_recent` and `gap_since_received`, which the
+14-feature set already includes, so it does not add a reliable signal. The enrichment
+still supports the interpretation that rapid pass-through is the dominant pattern behind
+the encoder's low-label scores.
+
+One reproducibility note: the 5% sequence-only row reproduces the earlier 14-feature
+diagnostic exactly (0.0151 / 0.0047). The earlier 100% pair (0.0411 / 0.0326) did not
+reproduce here (0.0172 / 0.0074 at 31 leaves, 0.0235 / 0.0161 at 63). Use the 5%
+comparison for the report, and treat the 100% fairness number as unverified.
 
 ## 13. Troubleshooting
 
@@ -447,10 +519,22 @@ takes about a minute.
 - **Hand-made sequence features do not substitute for the encoder.** A LightGBM with the
   21 engineered features plus 14 window features (pass-through, burst shape, bank and
   amount diversity, gap statistics) reaches 0.0411 valid and 0.0326 test PR AUC at 100%
-  labels, and 0.0151 valid and 0.0047 test at 5% labels. The encoder reaches 0.428 at 5%.
+  labels, and 0.0151 valid and 0.0047 test at 5% labels. The 5% pair reproduces exactly on
+  2026-11-29. The 100% pair did not reproduce in the rapid-money diagnostic, which found
+  0.0172 / 0.0074 at 31 leaves and 0.0235 / 0.0161 at 63; see section 12a before quoting
+  the 100% number. The encoder reaches 0.428 at 5%.
   The extra features triple the feature-only baseline at 100% and stay 28x short at the
   same 5% budget, which is the fair-baseline result to quote when someone asks whether a
   few clever features would have sufficed.
+- **The LightGBM tuning is a 2x2 validation check, not a search.** `tune` compared
+  `num_leaves` 31 and 63 against 256 and 512 embedding columns at 5% labels, seed 42. The
+  spread was 0.0017 validation AP (0.0197 to 0.0214), below the seed-to-seed spread of
+  the 5% runs, and most tabular runs peak after 1 to 3 boosting rounds. The shipped
+  choice is 63 leaves and 256 columns. A larger random search would mostly fit noise with
+  127 positives.
+- **The summary separates Experiments A and C.** `summary_frame` tags a run as
+  Experiment C when `pretrain_run` starts with `abl_`, so the six ablation runs no longer
+  enter the 5% Experiment A cell.
 
 ---
 
@@ -467,8 +551,9 @@ takes about a minute.
 | `Portion3/sequence_features.py` | Window features used by the two diagnostics |
 | `Portion3/diagnose_pass_through.py` | Pass-through analysis of the reference scores |
 | `Portion3/diagnose_sequence_baseline.py` | LightGBM with hand-made sequence features |
+| `Portion3/diagnose_rapid_money.py` | Exact 24-hour rapid-money diagnostic |
 | `Portion3/configs/lightgbm.json` | Frozen LightGBM / Isolation Forest settings |
-| `Portion3/tests/` | 25 synthetic-fixture tests |
+| `Portion3/tests/` | 36 synthetic-fixture tests |
 | `Portion3/Portion3_Baselines.ipynb` | Tabular stages, readable wrappers around the CLI |
 | `Portion3/Portion3_Finetune.ipynb` | GPU grid, local or Colab |
 | `Portion3/Portion3_PrepareEmbeddings.ipynb` | Colab slicing for a slow connection |
@@ -481,7 +566,6 @@ takes about a minute.
 
 ## 16. When you finish
 
-Update section 1's table and this header: set the status to the completion date, note
-which runs were skipped and why, and record any anomaly found (especially section 12).
-Push `results/runs.csv`, the config, and this file. Then tell Portion 4 the log is ready
-and point them at `results/README.md` for the column definitions.
+Section 1 and the header were updated on 2026-11-29. No runs were skipped. The log and
+config are ready to push. Tell Portion 4 the log is ready and point them at
+`results/README.md` for the column definitions.

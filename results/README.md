@@ -45,9 +45,10 @@ run, append-only, committed to Git. Every Portion 3 command writes to it through
 python -m Portion3.portion3_baselines summary
 ```
 
-prints mean and spread of test PR AUC by method and label fraction. A complete Portion 3
-run leaves 61 rows: the 60 runs in `Portion3/RUN_PLAN.md` plus the reference fine-tune
-`ft_main_seed42_5pct_seed42`.
+prints mean and spread of test PR AUC by experiment, method and label fraction. Experiment
+A holds the main checkpoints; Experiment C holds the ablation checkpoints at 5%. A complete
+Portion 3 run leaves 61 rows: the 60 runs in `Portion3/RUN_PLAN.md` plus the reference
+fine-tune `ft_main_seed42_5pct_seed42`.
 
 Per-run score files (`transaction_id, split, score`) are written to
 `Portion3/outputs/scores/` (git-ignored) so any run can be re-scored. Fine-tune score
