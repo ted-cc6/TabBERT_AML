@@ -1,0 +1,7 @@
+run_id,metric,n_boot,lower,upper
+lgbm_embeddings_5pct_seed42,test_ap,1000,0.0163417865594007,0.021288503860138357
+lgbm_embeddings_5pct_seed42,test_f1,1000,0.0634274358786012,0.07481571766156887
+lgbm_embeddings_5pct_seed42,test_precision_at_0.5pct,1000,0.0458970792767733,0.059805285118219746
+lgbm_embeddings_5pct_seed42,test_recall_at_0.5pct,1000,0.2085865768973656,0.26680611170561636
+lgbm_embeddings_5pct_seed42,test_precision_at_1pct,1000,0.04809921186833565,0.05725834492350486
+lgbm_embeddings_5pct_seed42,test_recall_at_1pct,1000,0.44180837144552026,0.5069675237696378

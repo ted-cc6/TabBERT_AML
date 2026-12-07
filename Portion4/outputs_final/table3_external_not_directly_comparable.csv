@@ -1,0 +1,8 @@
+method,f1_percent,sd_percent,source
+GIN,28.7,1.13,Altman et al. 2023
+GIN + edge updates,47.73,7.86,Altman et al. 2023
+PNA,56.77,2.41,Altman et al. 2023
+GFP + LightGBM,62.86,0.25,Altman et al. 2023
+GFP + XGBoost,63.23,0.17,Altman et al. 2023
+Multi-GIN,64.79,1.22,Egressy et al. 2024
+Multi-PNA,68.16,2.65,Egressy et al. 2024

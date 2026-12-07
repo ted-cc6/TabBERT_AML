@@ -1,0 +1,7 @@
+run_id,metric,n_boot,lower,upper
+ft_abl_no_dt_seed42_5pct_seed42,test_ap,1000,0.3395569311350633,0.411861116831837
+ft_abl_no_dt_seed42_5pct_seed42,test_f1,1000,0.4388943657920474,0.5023048642533936
+ft_abl_no_dt_seed42_5pct_seed42,test_precision_at_0.5pct,1000,0.1096430227167362,0.12980992118683357
+ft_abl_no_dt_seed42_5pct_seed42,test_recall_at_0.5pct,1000,0.5087672238536255,0.5683564031731494
+ft_abl_no_dt_seed42_5pct_seed42,test_precision_at_1pct,1000,0.06108020398701901,0.07197496522948539
+ft_abl_no_dt_seed42_5pct_seed42,test_recall_at_1pct,1000,0.5714177050130397,0.6310380267214799

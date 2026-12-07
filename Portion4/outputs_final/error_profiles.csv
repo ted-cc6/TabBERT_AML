@@ -1,0 +1,439 @@
+run_id,group,feature,n,median,p90,category
+recon_normalized_seed42,false_positives,prior_events_total,50,65.0,104.2,
+recon_normalized_seed42,false_positives,events_1h,50,0.5,2.1000000000000014,
+recon_normalized_seed42,false_positives,events_24h,50,8.0,17.0,
+recon_normalized_seed42,false_positives,distinct_counterparties_24h,50,3.0,6.0,
+recon_normalized_seed42,false_positives,previous_event_gap_min,50,47.5,851.4,
+recon_normalized_seed42,false_positives,current_payment_format,18,,,Cheque
+recon_normalized_seed42,false_positives,current_payment_format,12,,,Cash
+recon_normalized_seed42,false_positives,current_payment_format,10,,,ACH
+recon_normalized_seed42,false_positives,current_payment_format,6,,,Wire
+recon_normalized_seed42,false_positives,current_payment_format,4,,,Credit Card
+recon_normalized_seed42,false_positives,current_payment_currency,35,,,US Dollar
+recon_normalized_seed42,false_positives,current_payment_currency,12,,,Euro
+recon_normalized_seed42,false_positives,current_payment_currency,1,,,Mexican Peso
+recon_normalized_seed42,false_positives,current_payment_currency,1,,,Shekel
+recon_normalized_seed42,false_positives,current_payment_currency,1,,,Canadian Dollar
+recon_normalized_seed42,false_positives,typology,50,,,
+recon_normalized_seed42,missed_positives,prior_events_total,886,25.0,15118.5,
+recon_normalized_seed42,missed_positives,events_1h,886,2.0,81.0,
+recon_normalized_seed42,missed_positives,events_24h,886,4.0,1923.5,
+recon_normalized_seed42,missed_positives,distinct_counterparties_24h,886,2.0,804.0,
+recon_normalized_seed42,missed_positives,previous_event_gap_min,886,0.0,3877.5,
+recon_normalized_seed42,missed_positives,current_payment_format,767,,,ACH
+recon_normalized_seed42,missed_positives,current_payment_format,57,,,Cheque
+recon_normalized_seed42,missed_positives,current_payment_format,33,,,Credit Card
+recon_normalized_seed42,missed_positives,current_payment_format,19,,,Cash
+recon_normalized_seed42,missed_positives,current_payment_format,10,,,Bitcoin
+recon_normalized_seed42,missed_positives,current_payment_currency,337,,,US Dollar
+recon_normalized_seed42,missed_positives,current_payment_currency,231,,,Euro
+recon_normalized_seed42,missed_positives,current_payment_currency,74,,,Saudi Riyal
+recon_normalized_seed42,missed_positives,current_payment_currency,32,,,Yen
+recon_normalized_seed42,missed_positives,current_payment_currency,30,,,Yuan
+recon_normalized_seed42,missed_positives,current_payment_currency,26,,,Australian Dollar
+recon_normalized_seed42,missed_positives,current_payment_currency,24,,,Swiss Franc
+recon_normalized_seed42,missed_positives,current_payment_currency,22,,,UK Pound
+recon_normalized_seed42,missed_positives,current_payment_currency,21,,,Mexican Peso
+recon_normalized_seed42,missed_positives,current_payment_currency,20,,,Ruble
+recon_normalized_seed42,missed_positives,current_payment_currency,19,,,Rupee
+recon_normalized_seed42,missed_positives,current_payment_currency,17,,,Shekel
+recon_normalized_seed42,missed_positives,current_payment_currency,14,,,Canadian Dollar
+recon_normalized_seed42,missed_positives,current_payment_currency,10,,,Bitcoin
+recon_normalized_seed42,missed_positives,current_payment_currency,9,,,Brazil Real
+recon_normalized_seed42,missed_positives,typology,356,,,
+recon_normalized_seed42,missed_positives,typology,115,,,GATHER-SCATTER
+recon_normalized_seed42,missed_positives,typology,96,,,SCATTER-GATHER
+recon_normalized_seed42,missed_positives,typology,78,,,STACK
+recon_normalized_seed42,missed_positives,typology,56,,,FAN-IN
+recon_normalized_seed42,missed_positives,typology,52,,,FAN-OUT
+recon_normalized_seed42,missed_positives,typology,51,,,CYCLE
+recon_normalized_seed42,missed_positives,typology,43,,,BIPARTITE
+recon_normalized_seed42,missed_positives,typology,39,,,RANDOM
+recon_normalized_seed43,false_positives,prior_events_total,50,62.0,112.20000000000002,
+recon_normalized_seed43,false_positives,events_1h,50,1.0,2.0,
+recon_normalized_seed43,false_positives,events_24h,50,7.0,18.1,
+recon_normalized_seed43,false_positives,distinct_counterparties_24h,50,3.0,6.0,
+recon_normalized_seed43,false_positives,previous_event_gap_min,50,32.0,1350.3,
+recon_normalized_seed43,false_positives,current_payment_format,14,,,ACH
+recon_normalized_seed43,false_positives,current_payment_format,12,,,Cash
+recon_normalized_seed43,false_positives,current_payment_format,12,,,Cheque
+recon_normalized_seed43,false_positives,current_payment_format,8,,,Credit Card
+recon_normalized_seed43,false_positives,current_payment_format,4,,,Wire
+recon_normalized_seed43,false_positives,current_payment_currency,38,,,US Dollar
+recon_normalized_seed43,false_positives,current_payment_currency,10,,,Euro
+recon_normalized_seed43,false_positives,current_payment_currency,1,,,Shekel
+recon_normalized_seed43,false_positives,current_payment_currency,1,,,Swiss Franc
+recon_normalized_seed43,false_positives,typology,50,,,
+recon_normalized_seed43,missed_positives,prior_events_total,877,25.0,15082.199999999992,
+recon_normalized_seed43,missed_positives,events_1h,877,2.0,80.79999999999995,
+recon_normalized_seed43,missed_positives,events_24h,877,4.0,1913.5999999999976,
+recon_normalized_seed43,missed_positives,distinct_counterparties_24h,877,2.0,802.1999999999996,
+recon_normalized_seed43,missed_positives,previous_event_gap_min,877,0.0,4107.799999999997,
+recon_normalized_seed43,missed_positives,current_payment_format,758,,,ACH
+recon_normalized_seed43,missed_positives,current_payment_format,57,,,Cheque
+recon_normalized_seed43,missed_positives,current_payment_format,33,,,Credit Card
+recon_normalized_seed43,missed_positives,current_payment_format,19,,,Cash
+recon_normalized_seed43,missed_positives,current_payment_format,10,,,Bitcoin
+recon_normalized_seed43,missed_positives,current_payment_currency,336,,,US Dollar
+recon_normalized_seed43,missed_positives,current_payment_currency,230,,,Euro
+recon_normalized_seed43,missed_positives,current_payment_currency,74,,,Saudi Riyal
+recon_normalized_seed43,missed_positives,current_payment_currency,30,,,Yen
+recon_normalized_seed43,missed_positives,current_payment_currency,27,,,Yuan
+recon_normalized_seed43,missed_positives,current_payment_currency,26,,,Australian Dollar
+recon_normalized_seed43,missed_positives,current_payment_currency,23,,,UK Pound
+recon_normalized_seed43,missed_positives,current_payment_currency,22,,,Swiss Franc
+recon_normalized_seed43,missed_positives,current_payment_currency,21,,,Mexican Peso
+recon_normalized_seed43,missed_positives,current_payment_currency,20,,,Ruble
+recon_normalized_seed43,missed_positives,current_payment_currency,18,,,Rupee
+recon_normalized_seed43,missed_positives,current_payment_currency,17,,,Shekel
+recon_normalized_seed43,missed_positives,current_payment_currency,14,,,Canadian Dollar
+recon_normalized_seed43,missed_positives,current_payment_currency,10,,,Bitcoin
+recon_normalized_seed43,missed_positives,current_payment_currency,9,,,Brazil Real
+recon_normalized_seed43,missed_positives,typology,356,,,
+recon_normalized_seed43,missed_positives,typology,110,,,GATHER-SCATTER
+recon_normalized_seed43,missed_positives,typology,92,,,SCATTER-GATHER
+recon_normalized_seed43,missed_positives,typology,76,,,STACK
+recon_normalized_seed43,missed_positives,typology,57,,,FAN-IN
+recon_normalized_seed43,missed_positives,typology,52,,,CYCLE
+recon_normalized_seed43,missed_positives,typology,51,,,FAN-OUT
+recon_normalized_seed43,missed_positives,typology,44,,,BIPARTITE
+recon_normalized_seed43,missed_positives,typology,39,,,RANDOM
+recon_normalized_seed44,false_positives,prior_events_total,50,68.5,126.40000000000002,
+recon_normalized_seed44,false_positives,events_1h,50,1.0,3.0,
+recon_normalized_seed44,false_positives,events_24h,50,9.0,17.300000000000004,
+recon_normalized_seed44,false_positives,distinct_counterparties_24h,50,4.0,6.0,
+recon_normalized_seed44,false_positives,previous_event_gap_min,50,11.5,729.9000000000004,
+recon_normalized_seed44,false_positives,current_payment_format,14,,,Credit Card
+recon_normalized_seed44,false_positives,current_payment_format,11,,,Cash
+recon_normalized_seed44,false_positives,current_payment_format,10,,,Cheque
+recon_normalized_seed44,false_positives,current_payment_format,9,,,ACH
+recon_normalized_seed44,false_positives,current_payment_format,6,,,Wire
+recon_normalized_seed44,false_positives,current_payment_currency,30,,,US Dollar
+recon_normalized_seed44,false_positives,current_payment_currency,16,,,Euro
+recon_normalized_seed44,false_positives,current_payment_currency,2,,,Shekel
+recon_normalized_seed44,false_positives,current_payment_currency,1,,,Mexican Peso
+recon_normalized_seed44,false_positives,current_payment_currency,1,,,Australian Dollar
+recon_normalized_seed44,false_positives,typology,50,,,
+recon_normalized_seed44,missed_positives,prior_events_total,891,26.0,14937.0,
+recon_normalized_seed44,missed_positives,events_1h,891,2.0,80.0,
+recon_normalized_seed44,missed_positives,events_24h,891,4.0,1874.0,
+recon_normalized_seed44,missed_positives,distinct_counterparties_24h,891,2.0,795.0,
+recon_normalized_seed44,missed_positives,previous_event_gap_min,891,0.0,3686.0,
+recon_normalized_seed44,missed_positives,current_payment_format,772,,,ACH
+recon_normalized_seed44,missed_positives,current_payment_format,57,,,Cheque
+recon_normalized_seed44,missed_positives,current_payment_format,33,,,Credit Card
+recon_normalized_seed44,missed_positives,current_payment_format,19,,,Cash
+recon_normalized_seed44,missed_positives,current_payment_format,10,,,Bitcoin
+recon_normalized_seed44,missed_positives,current_payment_currency,334,,,US Dollar
+recon_normalized_seed44,missed_positives,current_payment_currency,236,,,Euro
+recon_normalized_seed44,missed_positives,current_payment_currency,75,,,Saudi Riyal
+recon_normalized_seed44,missed_positives,current_payment_currency,32,,,Yen
+recon_normalized_seed44,missed_positives,current_payment_currency,30,,,Yuan
+recon_normalized_seed44,missed_positives,current_payment_currency,27,,,Australian Dollar
+recon_normalized_seed44,missed_positives,current_payment_currency,23,,,Swiss Franc
+recon_normalized_seed44,missed_positives,current_payment_currency,22,,,UK Pound
+recon_normalized_seed44,missed_positives,current_payment_currency,21,,,Mexican Peso
+recon_normalized_seed44,missed_positives,current_payment_currency,21,,,Ruble
+recon_normalized_seed44,missed_positives,current_payment_currency,20,,,Rupee
+recon_normalized_seed44,missed_positives,current_payment_currency,17,,,Shekel
+recon_normalized_seed44,missed_positives,current_payment_currency,14,,,Canadian Dollar
+recon_normalized_seed44,missed_positives,current_payment_currency,10,,,Bitcoin
+recon_normalized_seed44,missed_positives,current_payment_currency,9,,,Brazil Real
+recon_normalized_seed44,missed_positives,typology,356,,,
+recon_normalized_seed44,missed_positives,typology,116,,,GATHER-SCATTER
+recon_normalized_seed44,missed_positives,typology,97,,,SCATTER-GATHER
+recon_normalized_seed44,missed_positives,typology,78,,,STACK
+recon_normalized_seed44,missed_positives,typology,57,,,FAN-IN
+recon_normalized_seed44,missed_positives,typology,54,,,FAN-OUT
+recon_normalized_seed44,missed_positives,typology,49,,,CYCLE
+recon_normalized_seed44,missed_positives,typology,44,,,BIPARTITE
+recon_normalized_seed44,missed_positives,typology,40,,,RANDOM
+if_seed42,false_positives,prior_events_total,50,151923.0,161417.8,
+if_seed42,false_positives,events_1h,50,956.0,1001.6,
+if_seed42,false_positives,events_24h,50,20865.0,22877.2,
+if_seed42,false_positives,distinct_counterparties_24h,50,8428.5,10949.7,
+if_seed42,false_positives,previous_event_gap_min,50,0.0,1.0,
+if_seed42,false_positives,current_payment_format,25,,,Cheque
+if_seed42,false_positives,current_payment_format,24,,,Cash
+if_seed42,false_positives,current_payment_format,1,,,Wire
+if_seed42,false_positives,current_payment_currency,41,,,US Dollar
+if_seed42,false_positives,current_payment_currency,6,,,Euro
+if_seed42,false_positives,current_payment_currency,3,,,Ruble
+if_seed42,false_positives,typology,50,,,
+if_seed42,missed_positives,prior_events_total,949,26.0,9430.800000000007,
+if_seed42,missed_positives,events_1h,949,2.0,32.600000000000136,
+if_seed42,missed_positives,events_24h,949,4.0,1168.400000000004,
+if_seed42,missed_positives,distinct_counterparties_24h,949,2.0,493.2000000000014,
+if_seed42,missed_positives,previous_event_gap_min,949,1.0,3340.0000000000027,
+if_seed42,missed_positives,current_payment_format,834,,,ACH
+if_seed42,missed_positives,current_payment_format,57,,,Cheque
+if_seed42,missed_positives,current_payment_format,30,,,Credit Card
+if_seed42,missed_positives,current_payment_format,18,,,Cash
+if_seed42,missed_positives,current_payment_format,10,,,Bitcoin
+if_seed42,missed_positives,current_payment_currency,361,,,US Dollar
+if_seed42,missed_positives,current_payment_currency,255,,,Euro
+if_seed42,missed_positives,current_payment_currency,78,,,Saudi Riyal
+if_seed42,missed_positives,current_payment_currency,32,,,Yen
+if_seed42,missed_positives,current_payment_currency,31,,,Yuan
+if_seed42,missed_positives,current_payment_currency,27,,,Swiss Franc
+if_seed42,missed_positives,current_payment_currency,27,,,Australian Dollar
+if_seed42,missed_positives,current_payment_currency,23,,,UK Pound
+if_seed42,missed_positives,current_payment_currency,22,,,Mexican Peso
+if_seed42,missed_positives,current_payment_currency,22,,,Ruble
+if_seed42,missed_positives,current_payment_currency,20,,,Rupee
+if_seed42,missed_positives,current_payment_currency,17,,,Shekel
+if_seed42,missed_positives,current_payment_currency,15,,,Canadian Dollar
+if_seed42,missed_positives,current_payment_currency,10,,,Bitcoin
+if_seed42,missed_positives,current_payment_currency,9,,,Brazil Real
+if_seed42,missed_positives,typology,364,,,
+if_seed42,missed_positives,typology,127,,,GATHER-SCATTER
+if_seed42,missed_positives,typology,110,,,SCATTER-GATHER
+if_seed42,missed_positives,typology,84,,,STACK
+if_seed42,missed_positives,typology,65,,,FAN-OUT
+if_seed42,missed_positives,typology,57,,,FAN-IN
+if_seed42,missed_positives,typology,55,,,CYCLE
+if_seed42,missed_positives,typology,44,,,BIPARTITE
+if_seed42,missed_positives,typology,43,,,RANDOM
+if_seed43,false_positives,prior_events_total,50,154888.0,161744.6,
+if_seed43,false_positives,events_1h,50,963.5,1001.6,
+if_seed43,false_positives,events_24h,50,21533.5,22886.8,
+if_seed43,false_positives,distinct_counterparties_24h,50,8636.5,11100.6,
+if_seed43,false_positives,previous_event_gap_min,50,0.0,1.0,
+if_seed43,false_positives,current_payment_format,25,,,Cash
+if_seed43,false_positives,current_payment_format,24,,,Cheque
+if_seed43,false_positives,current_payment_format,1,,,Wire
+if_seed43,false_positives,current_payment_currency,44,,,US Dollar
+if_seed43,false_positives,current_payment_currency,3,,,Ruble
+if_seed43,false_positives,current_payment_currency,3,,,Euro
+if_seed43,false_positives,typology,50,,,
+if_seed43,missed_positives,prior_events_total,949,26.0,9430.800000000007,
+if_seed43,missed_positives,events_1h,949,2.0,32.600000000000136,
+if_seed43,missed_positives,events_24h,949,4.0,1168.400000000004,
+if_seed43,missed_positives,distinct_counterparties_24h,949,2.0,493.2000000000014,
+if_seed43,missed_positives,previous_event_gap_min,949,1.0,3340.0000000000027,
+if_seed43,missed_positives,current_payment_format,834,,,ACH
+if_seed43,missed_positives,current_payment_format,58,,,Cheque
+if_seed43,missed_positives,current_payment_format,30,,,Credit Card
+if_seed43,missed_positives,current_payment_format,17,,,Cash
+if_seed43,missed_positives,current_payment_format,10,,,Bitcoin
+if_seed43,missed_positives,current_payment_currency,361,,,US Dollar
+if_seed43,missed_positives,current_payment_currency,255,,,Euro
+if_seed43,missed_positives,current_payment_currency,78,,,Saudi Riyal
+if_seed43,missed_positives,current_payment_currency,32,,,Yen
+if_seed43,missed_positives,current_payment_currency,31,,,Yuan
+if_seed43,missed_positives,current_payment_currency,27,,,Swiss Franc
+if_seed43,missed_positives,current_payment_currency,27,,,Australian Dollar
+if_seed43,missed_positives,current_payment_currency,23,,,UK Pound
+if_seed43,missed_positives,current_payment_currency,22,,,Ruble
+if_seed43,missed_positives,current_payment_currency,22,,,Mexican Peso
+if_seed43,missed_positives,current_payment_currency,20,,,Rupee
+if_seed43,missed_positives,current_payment_currency,17,,,Shekel
+if_seed43,missed_positives,current_payment_currency,15,,,Canadian Dollar
+if_seed43,missed_positives,current_payment_currency,10,,,Bitcoin
+if_seed43,missed_positives,current_payment_currency,9,,,Brazil Real
+if_seed43,missed_positives,typology,364,,,
+if_seed43,missed_positives,typology,127,,,GATHER-SCATTER
+if_seed43,missed_positives,typology,110,,,SCATTER-GATHER
+if_seed43,missed_positives,typology,84,,,STACK
+if_seed43,missed_positives,typology,65,,,FAN-OUT
+if_seed43,missed_positives,typology,57,,,FAN-IN
+if_seed43,missed_positives,typology,55,,,CYCLE
+if_seed43,missed_positives,typology,44,,,BIPARTITE
+if_seed43,missed_positives,typology,43,,,RANDOM
+if_seed44,false_positives,prior_events_total,50,153966.0,161744.6,
+if_seed44,false_positives,events_1h,50,959.0,1001.6,
+if_seed44,false_positives,events_24h,50,21523.5,22886.8,
+if_seed44,false_positives,distinct_counterparties_24h,50,8631.5,11131.2,
+if_seed44,false_positives,previous_event_gap_min,50,0.0,1.0,
+if_seed44,false_positives,current_payment_format,28,,,Cheque
+if_seed44,false_positives,current_payment_format,21,,,Cash
+if_seed44,false_positives,current_payment_format,1,,,Wire
+if_seed44,false_positives,current_payment_currency,41,,,US Dollar
+if_seed44,false_positives,current_payment_currency,6,,,Euro
+if_seed44,false_positives,current_payment_currency,3,,,Ruble
+if_seed44,false_positives,typology,50,,,
+if_seed44,missed_positives,prior_events_total,949,26.0,9430.800000000007,
+if_seed44,missed_positives,events_1h,949,2.0,32.600000000000136,
+if_seed44,missed_positives,events_24h,949,4.0,1168.400000000004,
+if_seed44,missed_positives,distinct_counterparties_24h,949,2.0,493.2000000000014,
+if_seed44,missed_positives,previous_event_gap_min,949,1.0,3340.0000000000027,
+if_seed44,missed_positives,current_payment_format,834,,,ACH
+if_seed44,missed_positives,current_payment_format,58,,,Cheque
+if_seed44,missed_positives,current_payment_format,30,,,Credit Card
+if_seed44,missed_positives,current_payment_format,17,,,Cash
+if_seed44,missed_positives,current_payment_format,10,,,Bitcoin
+if_seed44,missed_positives,current_payment_currency,362,,,US Dollar
+if_seed44,missed_positives,current_payment_currency,254,,,Euro
+if_seed44,missed_positives,current_payment_currency,78,,,Saudi Riyal
+if_seed44,missed_positives,current_payment_currency,32,,,Yen
+if_seed44,missed_positives,current_payment_currency,31,,,Yuan
+if_seed44,missed_positives,current_payment_currency,27,,,Swiss Franc
+if_seed44,missed_positives,current_payment_currency,27,,,Australian Dollar
+if_seed44,missed_positives,current_payment_currency,23,,,UK Pound
+if_seed44,missed_positives,current_payment_currency,22,,,Ruble
+if_seed44,missed_positives,current_payment_currency,22,,,Mexican Peso
+if_seed44,missed_positives,current_payment_currency,20,,,Rupee
+if_seed44,missed_positives,current_payment_currency,17,,,Shekel
+if_seed44,missed_positives,current_payment_currency,15,,,Canadian Dollar
+if_seed44,missed_positives,current_payment_currency,10,,,Bitcoin
+if_seed44,missed_positives,current_payment_currency,9,,,Brazil Real
+if_seed44,missed_positives,typology,364,,,
+if_seed44,missed_positives,typology,127,,,GATHER-SCATTER
+if_seed44,missed_positives,typology,110,,,SCATTER-GATHER
+if_seed44,missed_positives,typology,84,,,STACK
+if_seed44,missed_positives,typology,65,,,FAN-OUT
+if_seed44,missed_positives,typology,57,,,FAN-IN
+if_seed44,missed_positives,typology,55,,,CYCLE
+if_seed44,missed_positives,typology,44,,,BIPARTITE
+if_seed44,missed_positives,typology,43,,,RANDOM
+ft_main_seed42_5pct_seed42,false_positives,prior_events_total,50,26.0,70.1,
+ft_main_seed42_5pct_seed42,false_positives,events_1h,50,0.0,2.0,
+ft_main_seed42_5pct_seed42,false_positives,events_24h,50,5.0,13.300000000000004,
+ft_main_seed42_5pct_seed42,false_positives,distinct_counterparties_24h,50,3.0,8.0,
+ft_main_seed42_5pct_seed42,false_positives,previous_event_gap_min,50,123.0,929.5000000000001,
+ft_main_seed42_5pct_seed42,false_positives,current_payment_format,50,,,ACH
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,19,,,US Dollar
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,17,,,Euro
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,3,,,Swiss Franc
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,3,,,Canadian Dollar
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,3,,,Yuan
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,2,,,Saudi Riyal
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,2,,,Yen
+ft_main_seed42_5pct_seed42,false_positives,current_payment_currency,1,,,Shekel
+ft_main_seed42_5pct_seed42,false_positives,typology,50,,,
+ft_main_seed42_5pct_seed42,missed_positives,prior_events_total,365,35.0,143443.6,
+ft_main_seed42_5pct_seed42,missed_positives,events_1h,365,0.0,829.800000000003,
+ft_main_seed42_5pct_seed42,missed_positives,events_24h,365,4.0,18915.600000000002,
+ft_main_seed42_5pct_seed42,missed_positives,distinct_counterparties_24h,365,2.0,8036.6,
+ft_main_seed42_5pct_seed42,missed_positives,previous_event_gap_min,365,275.0,11678.2,
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_format,243,,,ACH
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_format,60,,,Cheque
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_format,33,,,Credit Card
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_format,19,,,Cash
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_format,10,,,Bitcoin
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,162,,,US Dollar
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,80,,,Euro
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,15,,,Saudi Riyal
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,13,,,UK Pound
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,13,,,Yen
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,11,,,Swiss Franc
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,11,,,Mexican Peso
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,10,,,Bitcoin
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,10,,,Australian Dollar
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,9,,,Ruble
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,9,,,Shekel
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,7,,,Yuan
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,7,,,Rupee
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,6,,,Canadian Dollar
+ft_main_seed42_5pct_seed42,missed_positives,current_payment_currency,2,,,Brazil Real
+ft_main_seed42_5pct_seed42,missed_positives,typology,286,,,
+ft_main_seed42_5pct_seed42,missed_positives,typology,15,,,GATHER-SCATTER
+ft_main_seed42_5pct_seed42,missed_positives,typology,13,,,STACK
+ft_main_seed42_5pct_seed42,missed_positives,typology,12,,,FAN-IN
+ft_main_seed42_5pct_seed42,missed_positives,typology,11,,,SCATTER-GATHER
+ft_main_seed42_5pct_seed42,missed_positives,typology,10,,,CYCLE
+ft_main_seed42_5pct_seed42,missed_positives,typology,8,,,FAN-OUT
+ft_main_seed42_5pct_seed42,missed_positives,typology,7,,,BIPARTITE
+ft_main_seed42_5pct_seed42,missed_positives,typology,3,,,RANDOM
+ft_main_seed43_5pct_seed43,false_positives,prior_events_total,50,13.0,73.1,
+ft_main_seed43_5pct_seed43,false_positives,events_1h,50,2.0,2.0,
+ft_main_seed43_5pct_seed43,false_positives,events_24h,50,3.0,10.0,
+ft_main_seed43_5pct_seed43,false_positives,distinct_counterparties_24h,50,2.0,4.100000000000001,
+ft_main_seed43_5pct_seed43,false_positives,previous_event_gap_min,50,0.0,7096.1,
+ft_main_seed43_5pct_seed43,false_positives,current_payment_format,50,,,ACH
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,17,,,US Dollar
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,7,,,Euro
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,7,,,Shekel
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,5,,,Saudi Riyal
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,4,,,Yuan
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,3,,,Canadian Dollar
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,3,,,Yen
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,2,,,Ruble
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,1,,,UK Pound
+ft_main_seed43_5pct_seed43,false_positives,current_payment_currency,1,,,Rupee
+ft_main_seed43_5pct_seed43,false_positives,typology,50,,,
+ft_main_seed43_5pct_seed43,missed_positives,prior_events_total,317,53.0,145275.00000000003,
+ft_main_seed43_5pct_seed43,missed_positives,events_1h,317,0.0,929.4000000000001,
+ft_main_seed43_5pct_seed43,missed_positives,events_24h,317,6.0,19212.600000000002,
+ft_main_seed43_5pct_seed43,missed_positives,distinct_counterparties_24h,317,2.0,8114.200000000002,
+ft_main_seed43_5pct_seed43,missed_positives,previous_event_gap_min,317,239.0,12009.400000000001,
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_format,195,,,ACH
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_format,60,,,Cheque
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_format,33,,,Credit Card
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_format,19,,,Cash
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_format,10,,,Bitcoin
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,129,,,US Dollar
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,78,,,Euro
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,15,,,Saudi Riyal
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,13,,,UK Pound
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,11,,,Swiss Franc
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,10,,,Yen
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,10,,,Bitcoin
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,9,,,Mexican Peso
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,9,,,Ruble
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,7,,,Yuan
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,7,,,Rupee
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,6,,,Shekel
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,6,,,Australian Dollar
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,5,,,Canadian Dollar
+ft_main_seed43_5pct_seed43,missed_positives,current_payment_currency,2,,,Brazil Real
+ft_main_seed43_5pct_seed43,missed_positives,typology,255,,,
+ft_main_seed43_5pct_seed43,missed_positives,typology,13,,,STACK
+ft_main_seed43_5pct_seed43,missed_positives,typology,10,,,CYCLE
+ft_main_seed43_5pct_seed43,missed_positives,typology,10,,,FAN-IN
+ft_main_seed43_5pct_seed43,missed_positives,typology,8,,,GATHER-SCATTER
+ft_main_seed43_5pct_seed43,missed_positives,typology,8,,,FAN-OUT
+ft_main_seed43_5pct_seed43,missed_positives,typology,7,,,BIPARTITE
+ft_main_seed43_5pct_seed43,missed_positives,typology,4,,,RANDOM
+ft_main_seed43_5pct_seed43,missed_positives,typology,2,,,SCATTER-GATHER
+ft_main_seed44_5pct_seed44,false_positives,prior_events_total,50,34.5,75.10000000000002,
+ft_main_seed44_5pct_seed44,false_positives,events_1h,50,2.0,2.0,
+ft_main_seed44_5pct_seed44,false_positives,events_24h,50,4.5,13.0,
+ft_main_seed44_5pct_seed44,false_positives,distinct_counterparties_24h,50,2.0,6.0,
+ft_main_seed44_5pct_seed44,false_positives,previous_event_gap_min,50,21.5,2430.400000000001,
+ft_main_seed44_5pct_seed44,false_positives,current_payment_format,50,,,ACH
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,19,,,US Dollar
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,11,,,Euro
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,6,,,Saudi Riyal
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,4,,,Swiss Franc
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,3,,,Canadian Dollar
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,2,,,Yuan
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,2,,,UK Pound
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,1,,,Brazil Real
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,1,,,Ruble
+ft_main_seed44_5pct_seed44,false_positives,current_payment_currency,1,,,Yen
+ft_main_seed44_5pct_seed44,false_positives,typology,50,,,
+ft_main_seed44_5pct_seed44,missed_positives,prior_events_total,387,35.0,141998.0,
+ft_main_seed44_5pct_seed44,missed_positives,events_1h,387,0.0,626.4000000000002,
+ft_main_seed44_5pct_seed44,missed_positives,events_24h,387,4.0,17180.400000000038,
+ft_main_seed44_5pct_seed44,missed_positives,distinct_counterparties_24h,387,2.0,7714.400000000017,
+ft_main_seed44_5pct_seed44,missed_positives,previous_event_gap_min,387,207.0,9429.0,
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_format,266,,,ACH
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_format,59,,,Cheque
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_format,33,,,Credit Card
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_format,19,,,Cash
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_format,10,,,Bitcoin
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,143,,,US Dollar
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,101,,,Euro
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,18,,,Mexican Peso
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,16,,,Australian Dollar
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,16,,,UK Pound
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,15,,,Yen
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,13,,,Yuan
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,12,,,Ruble
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,10,,,Swiss Franc
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,10,,,Bitcoin
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,10,,,Saudi Riyal
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,9,,,Canadian Dollar
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,8,,,Rupee
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,3,,,Brazil Real
+ft_main_seed44_5pct_seed44,missed_positives,current_payment_currency,3,,,Shekel
+ft_main_seed44_5pct_seed44,missed_positives,typology,273,,,
+ft_main_seed44_5pct_seed44,missed_positives,typology,22,,,GATHER-SCATTER
+ft_main_seed44_5pct_seed44,missed_positives,typology,21,,,STACK
+ft_main_seed44_5pct_seed44,missed_positives,typology,16,,,FAN-IN
+ft_main_seed44_5pct_seed44,missed_positives,typology,16,,,SCATTER-GATHER
+ft_main_seed44_5pct_seed44,missed_positives,typology,11,,,CYCLE
+ft_main_seed44_5pct_seed44,missed_positives,typology,11,,,FAN-OUT
+ft_main_seed44_5pct_seed44,missed_positives,typology,9,,,RANDOM
+ft_main_seed44_5pct_seed44,missed_positives,typology,8,,,BIPARTITE
