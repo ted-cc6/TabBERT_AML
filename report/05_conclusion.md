@@ -1,5 +1,7 @@
 # 5. Conclusion
 
+*Superseded by [`05_conclusion_revised.md`](05_conclusion_revised.md) (8 December 2026). Kept for history.*
+
 *ADSP 32018 final report, Section 5. Draft, 6 December 2026.*
 
 ## 5.1 What the experiments found
