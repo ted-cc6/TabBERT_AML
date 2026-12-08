@@ -23,9 +23,10 @@ error and compares it with Isolation Forest.
 The fine-tuned encoder is the strongest method at every label fraction. At 5% labels it
 reaches 0.416 test PR AUC and 0.499 minority-class F1; LightGBM on engineered features
 reaches 0.0065 PR AUC, and LightGBM plus frozen embeddings reaches 0.0163. At 100% labels
-the fine-tuned encoder reaches 0.539 PR AUC. A preliminary zero-shot reconstruction score
-reaches 0.0113 validation PR AUC, about ten times the positive rate; it beats Isolation
-Forest but remains far below the fine-tuned encoder.
+the fine-tuned encoder reaches 0.539 PR AUC. A label-free reconstruction score reaches
+0.00475 test AP and 7.46% recall at the 1% alert budget, about ten times the recall of
+Isolation Forest, though its precision is under 1% and it falls behind Isolation Forest at
+the account level.
 
 Much of the encoder's advantage sits in an order-aware pass-through pattern: 47% of
 validation positives contain an earlier received event with the target's amount bucket in
