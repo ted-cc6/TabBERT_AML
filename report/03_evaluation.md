@@ -40,11 +40,11 @@ Training-label fractions were 1%, 2%, 5%, 20%, and 100%. The corresponding neste
 | 20% | 506 | 0.0230 ± 0.0008 | 0.0419 ± 0.0225 | 0.5549 ± 0.0165 |
 | 100% | 2,530 | 0.0204 ± 0.0094 | 0.0429 ± 0.0132 | 0.5937 ± 0.0040 |
 
-![Average precision by training-label fraction](outputs_final/figure1b_label_efficiency_ap.png)
+![Average precision by training-label fraction](../Portion4/outputs_final/figure1b_label_efficiency_ap.png)
 
 *Figure A1. Average precision as a function of available training labels. Error bars indicate one between-seed sample standard deviation.*
 
-![Positive-class F1 by training-label fraction](outputs_final/figure1_label_efficiency.png)
+![Positive-class F1 by training-label fraction](../Portion4/outputs_final/figure1_label_efficiency.png)
 
 *Figure A2. Positive-class F1 as a function of available training labels. The horizontal axis uses a logarithmic scale.*
 
@@ -54,11 +54,11 @@ Frozen embeddings improved mean AP relative to engineered features alone at ever
 
 At 5% supervision, the fine-tuned encoder recovered an average of 62.73% of positive test transactions within the top 1% of scores, compared with 38.39% for embedding-augmented LightGBM and 15.45% for feature-only LightGBM. The corresponding mean alert precision values were 6.95%, 4.25%, and 1.71%. Reducing the budget to 0.5% yielded 56.35% recall and 12.49% precision for the fine-tuned encoder. These findings illustrate the operational trade-off between coverage and review workload. At full supervision the encoder recovered 77.86% of positive transactions at the 1% budget, with 8.63% precision.
 
-![Precision–recall curves at 5% supervision](outputs_final/figure2_pr_5pct.png)
+![Precision–recall curves at 5% supervision](../Portion4/outputs_final/figure2_pr_5pct.png)
 
 *Figure A3. Precision–recall curves for the main supervised configurations at 5% supervision, averaged over a fixed recall grid across seeds. Shaded regions represent one between-seed standard deviation; the dotted line indicates test prevalence.*
 
-The seed-42 fine-tuned model at 5% supervision had AP of 0.3992 (95% bootstrap CI: 0.3626–0.4366), F1 of 0.4965 (0.4648–0.5274), and recall at the 1% budget of 0.6182 (0.5847–0.6471). These intervals are illustrative of the uncertainty analysis; all run-level intervals are available in `outputs_final/table_per_run_with_ci.csv`.
+The seed-42 fine-tuned model at 5% supervision had AP of 0.3992 (95% bootstrap CI: 0.3626–0.4366), F1 of 0.4965 (0.4648–0.5274), and recall at the 1% budget of 0.6182 (0.5847–0.6471). These intervals are illustrative of the uncertainty analysis; all run-level intervals are available in `../Portion4/outputs_final/table_per_run_with_ci.csv`.
 
 The results demonstrate strong performance of the evaluated pretrained-and-fine-tuned pipeline, but the comparison with LightGBM changes model architecture and training procedure as well as the representation. Because the study lacks a randomly initialized transformer trained under otherwise identical conditions, it cannot isolate the causal contribution of self-supervised pretraining.
 
@@ -123,7 +123,7 @@ The effects of the design choices therefore depend on the downstream learning st
 
 We examined recall at a 1% transaction alert budget for the eight available tagged laundering typologies. Of the 956 positive test transactions, 585 have typology tags and 371 are untagged. Untagged positives remain part of all overall evaluation metrics.
 
-![Recall by laundering typology at the 1% alert budget](outputs_final/figure3_typology.png)
+![Recall by laundering typology at the 1% alert budget](../Portion4/outputs_final/figure3_typology.png)
 
 *Figure B1. Mean recall by tagged typology for activity-normalized reconstruction and Isolation Forest.*
 
